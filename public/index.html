@@ -28,7 +28,7 @@
     <button type="submit">Plan my trip</button>
   </form>
 
-  <p id="result"></p>
+  <p id="result" style="white-space: pre-wrap"></p>
 
 <script>
   const form = document.getElementById('trip-form');
@@ -36,6 +36,7 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();   // stop the page reloading
+    result.textContent = 'Planning your trip...';
     const data = Object.fromEntries(new FormData(form));   // collect the answers
 
     try {
