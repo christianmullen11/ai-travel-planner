@@ -1,4 +1,5 @@
 import express from 'express';
+import rateLimit from 'express-rate-limit';
 
 const app = express();
 const PORT = 3000;
@@ -6,6 +7,12 @@ const PORT = 3000;
 app.use(express.static('public'));
 app.use(express.json({ limit: '10kb' }));
 
+// Allow each visitor 5 plan requests per minute
+app.use('/api/plan', rateLimit({
+  windowMs: 60 * 1000,   // one minute, in milliseconds
+  limit: 5,
+  message: { error: 'Too many requests. Please wait a minute.' }
+}));
 app.post('/api/plan', async (req, res) => {
   const { destination, days, budget, interests = '' } = req.body ?? {};
 
