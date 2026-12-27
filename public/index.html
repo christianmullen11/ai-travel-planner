@@ -27,5 +27,30 @@
     </p>
     <button type="submit">Plan my trip</button>
   </form>
+
+  <p id="result"></p>
+
+<script>
+  const form = document.getElementById('trip-form');
+  const result = document.getElementById('result');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();   // stop the page reloading
+    const data = Object.fromEntries(new FormData(form));   // collect the answers
+
+    try {
+      const response = await fetch('/api/plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)   // turn the answers into text to send
+      });
+      const reply = await response.json();
+      result.textContent = response.ok ? reply.plan : reply.error;
+    } catch {
+      result.textContent = 'Something went wrong. Is the server running?';
+    }
+  });
+</script>
+
 </body>
 </html>
