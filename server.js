@@ -22,9 +22,9 @@ app.post('/api/plan', async (req, res) => {
     return res.status(400).json({ error: 'Interests are too long.' });
   }
 
-  const prompt = `Plan a ${Number(days)}-day trip to ${destination}.
+    const prompt = `Plan a ${Number(days)}-day trip to ${destination}.
 Budget: €${Number(budget)}. Interests: ${interests || 'general sightseeing'}.
-Give a short day-by-day plan in plain text with no tables.`;
+Give a short day-by-day plan in plain text. Do not use Markdown, asterisks or tables.`;
 
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
