@@ -2,6 +2,8 @@
 
 A web app that creates day-by-day travel itineraries from a destination, trip length, budget and interests.
 
+![AI Travel Planner showing a generated itinerary](docs/screenshot.png)
+
 ## Features
 - AI-generated itineraries (Groq API, `openai/gpt-oss-20b`)
 - Input validation on the server
