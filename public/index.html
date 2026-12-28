@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Travel Planner</title>
   <style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-  label { display: block; font-weight: 600; }
-  input { width: 100%; box-sizing: border-box; padding: 0.5rem; font-size: 1rem; }
-  button { padding: 0.6rem 1.2rem; font-size: 1rem; background: #6121b5; color: white; border: 0; border-radius: 6px; cursor: pointer; }
-</style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    label { display: block; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; padding: 0.5rem; font-size: 1rem; }
+    button { padding: 0.6rem 1.2rem; font-size: 1rem; background: #6d00bb; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+  </style>
 </head>
 <body>
   <h1>AI Travel Planner</h1>
@@ -33,32 +33,37 @@
     </p>
     <button type="submit">Plan my trip</button>
   </form>
-  <p><small>AI-generated plans can be wrong. Check prices and opening times before booking.</small></p>
 
+  <p><small>AI-generated plans can be wrong. Check prices and opening times before booking.</small></p>
   <p id="result" style="white-space: pre-wrap"></p>
 
-<script>
-  const form = document.getElementById('trip-form');
-  const result = document.getElementById('result');
+  <script>
+    const form = document.getElementById('trip-form');
+    const result = document.getElementById('result');
+    const button = form.querySelector('button');
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();   // stop the page reloading
-    result.textContent = 'Planning your trip...';
-    const data = Object.fromEntries(new FormData(form));   // collect the answers
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = 'Planning...';
+      result.textContent = '';
+      const data = Object.fromEntries(new FormData(form));
 
-    try {
-      const response = await fetch('/api/plan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)   // turn the answers into text to send
-      });
-      const reply = await response.json();
-      result.textContent = response.ok ? reply.plan : reply.error;
-    } catch {
-      result.textContent = 'Something went wrong. Is the server running?';
-    }
-  });
-</script>
-
+      try {
+        const response = await fetch('/api/plan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const reply = await response.json();
+        result.textContent = response.ok ? reply.plan : reply.error;
+      } catch {
+        result.textContent = 'Something went wrong. Is the server running?';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Plan my trip';
+      }
+    });
+  </script>
 </body>
 </html>

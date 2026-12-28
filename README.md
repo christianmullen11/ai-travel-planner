@@ -49,3 +49,5 @@ AI-generated prices, locations and opening times may be wrong.
     npm install, on its own, installs everything the project lists. Someone cloning your project from GitHub would run this.
 
 8. Think of package.json as a shopping list, npm as the shopper and node_modules as the cupboard.
+
+9. Commit every time something works. Then, when something breaks, git diff shows exactly what you've changed since.
