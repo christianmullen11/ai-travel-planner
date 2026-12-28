@@ -51,7 +51,9 @@ Rules:
     }
 
     const data = await response.json();
-    res.json({ plan: data.choices[0].message.content });
+     const text = data.choices[0].message.content;   // the AI's reply
+    const plan = text.replace(/[*#]/g, '');         // remove every * and #
+    res.json({ plan });                             // send the clean text
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Something went wrong.' });
