@@ -1,10 +1,12 @@
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { validateTrip } from './validate.js';
+import helmet from 'helmet';   // sets security headers
 
 const app = express();
 const PORT = 3000;
 
+app.use(helmet());   // add security headers to every response
 app.use(express.static('public'));
 app.use(express.json({ limit: '10kb' }));
 
