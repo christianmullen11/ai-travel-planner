@@ -1,4 +1,81 @@
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-    label { display: block; font-weight: 600; }
-    input { width: 100%; box-sizing: border-box; padding: 0.5rem; font-size: 1rem; }
-    button { padding: 0.6rem 1.2rem; font-size: 1rem; background: #6d00bb; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+/* The whole page */
+body {
+  font-family: system-ui, sans-serif;   /* your computer's standard font */
+  max-width: 640px;                     /* stop lines getting too wide */
+  margin: 2rem auto;                    /* "auto" centres the page */
+  padding: 0 1rem;                      /* side space on small screens */
+  line-height: 1.6;                     /* space between lines */
+  background: #f5f2fa;                  /* pale purple background */
+  color: #222;                          /* dark grey text */
+}
+
+h1 { text-align: center; color: #6d00bb; }
+
+/* The form and the itinerary appear as white cards */
+form, #result {
+  background: white;
+  padding: 1rem 1.5rem;                 /* space inside the card */
+  border-radius: 12px;                  /* rounded corners */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);   /* soft shadow */
+}
+
+label { display: block; font-weight: 600; }   /* label above its box */
+
+input {
+  width: 100%;
+  box-sizing: border-box;               /* padding stays inside the width */
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  background: #6d00bb;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;                      /* hand pointer on hover */
+}
+
+button:hover { background: #56009a; }   /* darker when hovered */
+button:disabled { opacity: 0.6; cursor: wait; }   /* faded while planning */
+
+#result { white-space: pre-wrap; }      /* keep the plan's line breaks */
+#result:empty { display: none; }        /* hide the card until there's a plan */
+
+/* ---- Travel theme ---- */
+
+/* Sky fading down to sand */
+body {
+  background: linear-gradient(#7ec8f2, #dff3ff 50%, #fdf0d5);
+  background-attachment: fixed;   /* background stays put when scrolling */
+  min-height: 100vh;              /* fill the whole screen */
+}
+
+/* Heading with a plane above it */
+h1 { color: #0b3d5c; font-size: 2.2rem; }
+h1::before {
+  content: "✈️";
+  display: block;       /* put the icon on its own line */
+  font-size: 3rem;
+}
+
+/* A coloured stripe on each card, like a boarding pass */
+form, #result { border-top: 8px solid #ff7a45; }
+
+/* An icon before each label */
+label[for="destination"]::before { content: "📍 "; }
+label[for="days"]::before        { content: "🗓️ "; }
+label[for="budget"]::before      { content: "💶 "; }
+label[for="interests"]::before   { content: "🧭 "; }
+
+/* Ocean-blue button */
+button { background: #0077b6; font-weight: 600; }
+button:hover { background: #005f92; }
+
+/* Highlight the box you're typing in */
+input:focus { outline: 3px solid #7ec8f2; border-color: #0077b6; }
