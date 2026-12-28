@@ -9,6 +9,7 @@ const PORT = 3000;
 app.use(helmet());   // add security headers to every response
 app.use(express.static('public'));
 app.use(express.json({ limit: '10kb' }));
+app.set('trust proxy', 1);   // read the visitor's real address
 
 // Allow each visitor 5 plan requests per minute
 app.use('/api/plan', rateLimit({
@@ -62,6 +63,10 @@ Rules:
   }
 });
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Server at http://localhost:${PORT}`);
-});
+// On my Mac, start the server. Vercel runs the app itself.
+if (!process.env.VERCEL) {
+  app.listen(PORT, '127.0.0.1', () => {
+    console.log(`Server at http://localhost:${PORT}`);
+  });
+}
+export default app;   // hand the app to Vercel
