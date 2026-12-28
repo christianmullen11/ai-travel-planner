@@ -7,6 +7,8 @@ A web app that creates day-by-day travel itineraries from a destination, trip le
 - Input validation on the server
 - Rate limiting (5 requests per minute)
 - API key kept on the server, out of version control
+- Automated validation tests
+- Security headers (Helmet) and a request timeout
 
 ## Built with
 Node.js, Express, HTML, CSS and JavaScript
@@ -16,7 +18,7 @@ Node.js, Express, HTML, CSS and JavaScript
 2. Clone this repository and open its folder.
 3. Run `npm install`.
 4. Create a `.env` file containing `GROQ_API_KEY=your_key`.
-5. Run `node --env-file=.env server.js`.
+5. Run `npm start` (and `npm test` to run the tests).
 6. Open http://localhost:3000.
 
 ## Limitations
