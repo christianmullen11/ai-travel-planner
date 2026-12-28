@@ -9,6 +9,8 @@ const PORT = 3000;
 app.use(helmet());   // add security headers to every response
 app.use(express.static('public'));
 app.use(express.json({ limit: '10kb' }));
+// On Vercel express.static is ignored, so send "/" to the page Vercel serves
+app.get('/', (req, res) => res.redirect('/index.html'));
 app.set('trust proxy', 1);   // read the visitor's real address
 
 // Allow each visitor 5 plan requests per minute
