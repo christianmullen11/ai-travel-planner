@@ -20,9 +20,14 @@ app.post('/api/plan', async (req, res) => {
   if (problem) return res.status(400).json({ error: problem });
   const { destination, days, budget, interests = '' } = req.body;
 
-    const prompt = `Plan a ${Number(days)}-day trip to ${destination}.
-Budget: €${Number(budget)}. Interests: ${interests || 'general sightseeing'}.
-Give a short day-by-day plan in plain text. Do not use Markdown, asterisks or tables.`;
+      const prompt = `Plan a ${Number(days)}-day trip to ${destination}.
+Total budget: €${Number(budget)}, including accommodation but not flights.
+Interests: ${interests || 'general sightseeing'}.
+Rules:
+- Group places that are close together on the same day.
+- Label all prices as estimates.
+- If the budget is too low, say so.
+- Use plain text with no Markdown, asterisks or tables.`;
 
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
