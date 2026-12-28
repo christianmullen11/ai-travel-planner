@@ -1,5 +1,6 @@
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
+import { validateTrip } from './validate.js';
 
 const app = express();
 const PORT = 3000;
@@ -14,20 +15,10 @@ app.use('/api/plan', rateLimit({
   message: { error: 'Too many requests. Please wait a minute.' }
 }));
 app.post('/api/plan', async (req, res) => {
-  const { destination, days, budget, interests = '' } = req.body ?? {};
-
-  if (typeof destination !== 'string' || !destination.trim() || destination.length > 100) {
-    return res.status(400).json({ error: 'Enter a destination.' });
-  }
-  if (!Number.isInteger(Number(days)) || days < 1 || days > 14) {
-    return res.status(400).json({ error: 'Days must be 1 to 14.' });
-  }
-  if (!budget || !(Number(budget) >= 0)) {
-    return res.status(400).json({ error: 'Enter a valid budget.' });
-  }
-  if (typeof interests !== 'string' || interests.length > 200) {
-    return res.status(400).json({ error: 'Interests are too long.' });
-  }
+  // NEW: these three lines replace the old if blocks
+  const problem = validateTrip(req.body ?? {});
+  if (problem) return res.status(400).json({ error: problem });
+  const { destination, days, budget, interests = '' } = req.body;
 
     const prompt = `Plan a ${Number(days)}-day trip to ${destination}.
 Budget: €${Number(budget)}. Interests: ${interests || 'general sightseeing'}.
